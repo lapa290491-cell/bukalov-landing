@@ -1,0 +1,424 @@
+/* ===== fonts: self-hosted ===== */
+@font-face{font-family:Manrope;src:url("../assets/fonts/manrope.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:Literata;src:url("../assets/fonts/literata-italic.woff2") format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
+
+/* ===== base.css ===== */
+
+
+:root{
+  --bg:#0a0b0d; --bg2:#101216;
+  --ink:#f3f1ea; --ink2:#c9c6bc; --ink3:#9a978e;
+  --gold:#f1c761; --gold-deep:#d9ad45;
+  --line:rgba(243,241,234,.14); --line-gold:rgba(241,199,97,.45);
+  --pad:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000}
+body{font-family:Manrope,"Liberation Sans",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-feature-settings:"ss01"}
+img{display:block;max-width:100%}
+
+.screen{position:relative;width:390px;min-height:844px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+.screen::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* header */
+.top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:26px var(--pad) 16px;border-bottom:1px solid var(--line);margin:0}
+.top .b{font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--gold)}
+.top .r{font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--ink3)}
+.top .b::before{content:"";display:inline-block;width:6px;height:6px;background:var(--gold);margin-right:9px;vertical-align:1px}
+
+.body{position:relative;z-index:2;padding:0 var(--pad);flex:1;display:flex;flex-direction:column}
+
+/* type roles */
+.epi{font-family:Literata,serif;font-style:italic;font-weight:400;color:var(--ink);font-size:25px;line-height:1.22;letter-spacing:-.005em}
+.epi-src{margin-top:12px;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);display:flex;align-items:center;gap:12px}
+.epi-src::before{content:"";width:28px;height:1px;background:var(--gold)}
+
+h1,h2{font-weight:800;text-transform:uppercase;letter-spacing:-.028em;line-height:.98;text-wrap:balance}
+.gold{color:var(--gold)}
+.lead{font-size:17px;line-height:1.5;color:var(--ink2);font-weight:450}
+p{text-wrap:pretty}
+
+.punch{font-weight:800;text-transform:uppercase;color:var(--gold);letter-spacing:-.012em;line-height:1.12}
+
+/* bottom marker */
+.foot-mark{display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad) 22px;position:relative;z-index:2;color:var(--ink3);font-size:10.5px;font-weight:600;letter-spacing:.18em}
+.foot-mark .arw{width:14px;height:22px;border-left:1px solid var(--gold);border-bottom:1px solid var(--gold);transform:rotate(-45deg) scale(.55);transform-origin:center;opacity:.9}
+
+/* ===== screens.css ===== */
+
+h1,h2{text-transform:none}
+.punch{text-transform:none}
+
+/* ---------- screen 1 ---------- */
+.s1 .body{padding-top:44px}
+.s1-epi{margin-bottom:40px}
+.s1-h{font-size:44px;line-height:1.0;letter-spacing:-.03em;font-weight:800}
+.s1-sub{margin-top:26px;font-size:16.5px}
+.s1-punch{margin-top:auto;padding-top:44px}
+.s1-punch .punch{font-size:25px;line-height:1.14;border-top:1px solid var(--line-gold);padding-top:22px;position:relative}
+.s1-punch .punch::before{content:"";position:absolute;top:-1px;left:0;width:64px;height:3px;background:var(--gold);transform:translateY(-1px)}
+
+/* ---------- screen 2 ---------- */
+.s2 .body{padding-top:40px}
+.s2-h{font-size:29px;line-height:1.08;letter-spacing:-.02em;font-weight:800}
+.dossier{position:relative;margin:34px -10px 0;padding:26px 12px 30px;background:
+  linear-gradient(rgba(241,199,97,.055) 1px,transparent 1px) 0 0/100% 28px,
+  linear-gradient(90deg,rgba(241,199,97,.055) 1px,transparent 1px) 0 0/28px 100%,
+  #0e1014;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.clip{position:relative;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 18px 40px -12px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08)}
+.clip img{width:100%}
+/* «досье»: вырезки лежат стопкой со сдвигом, но содержимое постов не перекрывается */
+.c1{width:93%;margin-left:0;transform:rotate(-1.2deg);z-index:1}
+.c2{width:93%;margin-left:7%;margin-top:14px;transform:rotate(1.1deg);z-index:2}
+.c3{width:95%;margin-left:1.5%;margin-top:14px;transform:rotate(-.6deg);z-index:3}
+.c4{width:93%;margin-left:7%;margin-top:14px;transform:rotate(.9deg);z-index:4}
+.c5{width:95%;margin-left:0;margin-top:14px;transform:rotate(-.9deg);z-index:5}
+.clip::before,.clip::after{content:"";position:absolute;top:-7px;width:54px;height:16px;background:rgba(241,199,97,.55);box-shadow:0 1px 2px rgba(0,0,0,.25);z-index:3}
+.clip::before{left:18px;transform:rotate(-4deg)}
+.clip::after{right:18px;transform:rotate(3deg)}
+.s2-after{margin-top:40px;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-.015em}
+.s2-after b{color:var(--gold);font-weight:800}
+.s2-yellow{margin-top:34px;font-size:21px;line-height:1.25;font-weight:800;color:var(--gold);letter-spacing:-.012em}
+.strikes{list-style:none;margin-top:22px;border-top:1px solid var(--line)}
+.strikes li{display:grid;grid-template-columns:46px 1fr;gap:10px;padding:22px 0 24px;border-bottom:1px solid var(--line)}
+.strikes .n{font-size:22px;font-weight:800;color:var(--gold);letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.strikes h3{font-size:17.5px;line-height:1.25;font-weight:800;letter-spacing:-.01em}
+.strikes p{margin-top:8px;font-size:15.5px;line-height:1.5;color:var(--ink2)}
+
+/* ---------- screen 3 ---------- */
+.s3 .body{padding-top:48px}
+.s3-intro{font-size:18px;line-height:1.5;color:var(--ink2)}
+.s3-qs{margin-top:56px;display:flex;flex-direction:column;gap:34px}
+.s3-q{font-size:31px;line-height:1.1;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+.s3-q + .s3-q{padding-left:28px;border-left:2px solid var(--line-gold)}
+.s3-punch{margin-top:auto;padding-top:56px}
+.s3-punch .punch{font-size:27px;line-height:1.12;border-top:1px solid var(--line-gold);padding-top:22px;position:relative}
+.s3-punch .punch::before{content:"";position:absolute;top:-2px;left:0;width:64px;height:3px;background:var(--gold)}
+
+/* ---------- screen 4 ---------- */
+.s4 .body{padding-top:40px}
+.s4-h{font-size:38px;line-height:.98;letter-spacing:-.03em}
+.s4-photo{position:relative;margin:26px calc(-1*var(--pad)) 0;height:470px;overflow:hidden}
+.s4-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:grayscale(.25) contrast(1.05)}
+.s4-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,13,.55) 0%,rgba(10,11,13,0) 18%,rgba(10,11,13,0) 45%,rgba(10,11,13,.92) 88%,#0a0b0d 100%)}
+.s4-cap{position:absolute;left:var(--pad);right:var(--pad);bottom:18px;z-index:2}
+.s4-name{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.s4-role{margin-top:10px;font-size:15px;line-height:1.4;color:var(--ink2);max-width:320px}
+.facts{margin-top:14px;border-top:1px solid var(--line)}
+.facts>div{padding:18px 0 18px;border-bottom:1px solid var(--line)}
+.facts dt{font-size:15px;font-weight:800;letter-spacing:.06em;color:var(--gold)}
+.facts dd{margin-top:6px;font-size:15.5px;line-height:1.48;color:var(--ink2)}
+.s4-punch{margin-top:40px;font-size:21px;line-height:1.2;padding-top:22px;border-top:1px solid var(--line-gold);position:relative}
+.s4-punch::before{content:"";position:absolute;top:-2px;left:0;width:64px;height:3px;background:var(--gold)}
+
+/* ---------- screen 5 ---------- */
+.s5 .body{padding-top:40px}
+.s5-h{font-size:33px;line-height:1.0;letter-spacing:-.03em}
+.s5-analogy{margin-top:22px;font-family:Literata,serif;font-style:italic;font-size:20px;line-height:1.35;color:var(--ink)}
+.s5-out{margin-top:34px;font-size:17px;line-height:1.45;font-weight:700;color:var(--ink)}
+.results{list-style:none;margin-top:18px;border-top:1px solid var(--line)}
+.results li{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:18px 0 18px;border-bottom:1px solid var(--line);align-items:baseline}
+.results .n{font-size:20px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.results p{font-size:15.5px;line-height:1.48;color:var(--ink2)}
+.results b{color:var(--ink);font-weight:800}
+
+/* ---------- screen 6 ---------- */
+.s6 .body{padding-top:44px}
+.s6-epi{margin-bottom:40px}
+.s6-h{font-size:33px;line-height:1.02;letter-spacing:-.028em}
+.s6 .lead{margin-top:26px}
+.s6 .lead.s6-p2{margin-top:16px}
+.s6-punch{margin-top:auto;padding-top:44px}
+.s6-punch .punch{font-size:23px;line-height:1.16;border-top:1px solid var(--line-gold);padding-top:22px;position:relative}
+.s6-punch .punch::before{content:"";position:absolute;top:-2px;left:0;width:64px;height:3px;background:var(--gold)}
+
+/* ---------- screen 7 ---------- */
+.s7 .body{padding-top:40px}
+.s7-h{font-size:34px;line-height:1.04;letter-spacing:-.028em;display:flex;flex-direction:column;gap:6px}
+.s7-sub{margin-top:20px;font-size:17px;line-height:1.45;color:var(--ink2)}
+.offer{margin-top:34px;background:var(--bg2);border:1px solid rgba(241,199,97,.28);border-radius:4px;padding:26px 22px 24px;position:relative}
+.offer::before,.offer::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--gold)}
+.offer::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.offer::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.offer-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.2em;color:#0a0b0d;background:var(--gold);padding:6px 9px 5px}
+.offer-h{margin-top:18px;font-size:26px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.offer-p{margin-top:12px;font-size:15.5px;line-height:1.5;color:var(--ink2)}
+.offer-meta{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;font-weight:700;color:var(--ink)}
+.offer-until{margin-top:8px;font-size:14px;color:var(--ink2)}
+.offer-buy{margin-top:24px;padding-top:22px;border-top:1px dashed rgba(241,199,97,.35);text-align:center}
+.offer-seats{font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--gold)}
+.offer-price{margin-top:8px;font-size:52px;font-weight:800;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.btn{margin-top:22px;display:flex;align-items:center;justify-content:center;height:60px;background:var(--gold);color:#0d0c08;text-decoration:none;border-radius:3px;font-weight:800;font-size:16px;letter-spacing:.08em;text-transform:none;box-shadow:0 14px 30px -14px rgba(241,199,97,.55)}
+.btn span{display:block}
+.offer-comp{margin-top:18px;font-size:16px;line-height:1.35;font-weight:800;color:var(--ink)}
+.ps{margin-top:30px;font-family:Literata,serif;font-style:italic;font-size:15.5px;line-height:1.5;color:var(--ink2)}
+.legal{position:relative;z-index:2;display:flex;justify-content:center;gap:10px;padding:34px var(--pad) 28px;font-size:12px;color:var(--ink3)}
+.legal a{color:var(--ink3);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(154,151,142,.5)}
+
+/* ===== fit.css (макет 390×844) ===== */
+/* ===== Версия «один экран телефона 390×844» ===== */
+.screen{height:844px;min-height:844px;max-height:844px}
+.top{padding:18px var(--pad) 12px}
+.foot-mark{padding:8px var(--pad) 12px}
+
+/* ---------- экран 2 ---------- */
+.s2 .body{padding-top:18px;padding-bottom:14px}
+.s2-h{font-size:23px;line-height:1.08}
+.s2 .dossier{display:grid;grid-template-columns:92px 1fr 1fr;grid-template-rows:auto auto;gap:7px 8px;align-items:start;
+  margin:12px 0 0;padding:9px 9px 10px;height:auto}
+.s2 .clip{border-radius:5px;box-shadow:0 8px 18px -8px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.1);margin:0!important;width:auto!important}
+.s2 .clip::before,.s2 .clip::after{display:none}
+.s2 .c5{grid-column:1;grid-row:1 / span 2;transform:rotate(-1.2deg)}
+.s2 .c1{grid-column:2;grid-row:1;transform:rotate(1deg)}
+.s2 .c2{grid-column:3;grid-row:1;transform:rotate(-1deg)}
+.s2 .c4{grid-column:2;grid-row:2;transform:rotate(-.8deg)}
+.s2 .c3{grid-column:3;grid-row:2;transform:rotate(1.2deg);align-self:center}
+.s2 .clip{cursor:zoom-in}
+.s2-after{margin-top:12px;font-size:16px;line-height:1.25}
+.s2-yellow{margin-top:10px;font-size:16px;line-height:1.22}
+.s2 .strikes{margin-top:8px}
+.s2 .strikes li{grid-template-columns:30px 1fr;gap:6px;padding:6px 0 6px}
+.s2 .strikes .n{font-size:15px;line-height:1.25}
+.s2 .strikes h3{font-size:14px;line-height:1.25}
+.s2 .strikes p{margin-top:2px;font-size:14px;line-height:1.3}
+.s2-h{font-size:22px}
+.s2 .dossier{grid-template-columns:84px 1fr 1fr;gap:6px 8px;margin-top:10px;padding:8px 8px 8px}
+.s2-after{margin-top:10px}
+.s2-yellow{margin-top:8px}
+.s2 .strikes{margin-top:6px}
+.s2 .strikes li{padding:5px 0 5px}
+.s2 .strikes p{line-height:1.27}
+/* экран 2: пять превью в один ряд, «Около Байкала» (самое высокое) задаёт высоту ряда */
+.s2 .dossier{display:flex;align-items:flex-start;gap:6px;padding:10px 8px 10px;margin-top:12px}
+.s2 .dossier .clip{flex:1 1 0;align-self:flex-start}
+.s2 .c5{order:1;transform:rotate(-1.4deg);margin-top:2px!important}
+.s2 .c1{order:2;transform:rotate(1.2deg);margin-top:8px!important}
+.s2 .c2{order:3;transform:rotate(-1deg);margin-top:3px!important}
+.s2 .c4{order:4;transform:rotate(1deg);margin-top:9px!important}
+.s2 .c3{order:5;transform:rotate(-1.6deg);margin-top:14px!important}
+/* экран 2 — вариант B: «досье» сеткой, крупнее превью */
+.s2.vb .dossier{display:grid;grid-template-columns:100px 1fr 1fr;grid-template-rows:auto auto;gap:6px 7px;align-items:start;padding:8px;margin-top:10px}
+.s2.vb .dossier .clip{margin-top:0!important}
+.s2.vb .c5{grid-column:1;grid-row:1 / span 2;order:0;transform:rotate(-1.2deg)}
+.s2.vb .c1{grid-column:2;grid-row:1;order:0;transform:rotate(1deg)}
+.s2.vb .c2{grid-column:3;grid-row:1;order:0;transform:rotate(-1deg)}
+.s2.vb .c4{grid-column:2;grid-row:2;order:0;transform:rotate(-.8deg)}
+.s2.vb .c3{grid-column:3;grid-row:2;order:0;transform:rotate(1.2deg);align-self:center}
+.s2 .body{padding-top:14px}
+.s2 .dossier{margin-top:8px!important}
+.s2-after{margin-top:8px}
+.s2-yellow{margin-top:6px}
+.s2 .strikes{margin-top:4px}
+.s2 .strikes li{padding:4px 0 4px}
+.s2 .strikes p{line-height:1.24}
+.s2 .top{padding-top:16px;padding-bottom:11px}
+.s2 .body{padding-bottom:6px}
+.s2.vb .dossier{grid-template-columns:108px 1fr 1fr}
+.s2 .foot-mark{display:none}
+
+/* ---------- экран 3 ---------- */
+.s3 .foot-mark{padding:6px var(--pad) 8px}
+
+/* ---------- экран 4: портрет сбоку от имени ---------- */
+.s4 .body{padding-top:22px;padding-bottom:20px}
+.s4-h{font-size:32px;line-height:1}
+.s4 .s4-hero{display:grid;grid-template-columns:132px 1fr;gap:18px;align-items:center;margin-top:18px}
+.s4 .s4-photo{margin:0;height:168px;border-radius:3px;overflow:hidden;position:relative;box-shadow:0 0 0 1px rgba(241,199,97,.35)}
+.s4 .s4-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0%;filter:grayscale(.2) contrast(1.05)}
+.s4 .s4-photo::after{display:none}
+.s4 .s4-name{font-size:24px;line-height:1.02;letter-spacing:-.02em}
+.s4 .s4-role{margin-top:10px;font-size:14.5px;line-height:1.38;color:var(--ink2);max-width:none}
+.s4 .facts{margin-top:18px}
+.s4 .facts>div{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 0 10px;align-items:baseline}
+.s4 .facts dt{font-size:13px;letter-spacing:.05em;line-height:1.25}
+.s4 .facts dd{margin-top:0;font-size:14px;line-height:1.34}
+.s4 .s4-punch{margin-top:auto;font-size:18px;line-height:1.2;padding-top:16px}
+.s4 .facts>div{display:block;padding:8px 0 8px}
+.s4 .facts dd{margin-top:2px}
+.s4 .facts dt{font-size:13.5px}
+.s4 .s4-photo img{object-position:50% 0%;transform:scale(1.28);transform-origin:52% 6%}
+.s4 .foot-mark{padding:6px var(--pad) 8px}
+.foot-mark{padding:4px var(--pad) 8px}
+.s2 .body{padding-bottom:0}
+.foot-mark{position:absolute;right:0;bottom:0;padding:0 22px 10px}
+.screen .body{padding-bottom:34px}
+
+/* ---------- экран 5 ---------- */
+.s5 .body{padding-top:22px}
+.s5-h{font-size:28px;line-height:1.0}
+.s5-analogy{margin-top:12px;font-size:16px;line-height:1.3}
+.s5-out{margin-top:14px;font-size:15px;line-height:1.35}
+.s5 .results{margin-top:8px}
+.s5 .results li{grid-template-columns:34px 1fr;gap:6px;padding:8px 0 8px}
+.s5 .results .n{font-size:16px}
+.s5 .results p{font-size:14px;line-height:1.32}
+
+/* ---------- экран 6 ---------- */
+.s6 .body{padding-top:26px}
+.s6-epi{margin-bottom:24px}
+.s6 .epi{font-size:22px}
+.s6-h{font-size:29px;line-height:1.02}
+.s6 .lead{margin-top:18px;font-size:15px;line-height:1.42}
+.s6 .lead.s6-p2{margin-top:12px}
+.s6-punch{padding-top:24px}
+.s6-punch .punch{font-size:20px;line-height:1.16;padding-top:16px}
+
+/* ---------- экран 7 ---------- */
+.s7 .body{padding-top:18px;padding-bottom:8px}
+.s7-h{font-size:27px;line-height:1.04;gap:2px}
+.s7-sub{margin-top:10px;font-size:14.5px;line-height:1.35}
+.s7 .offer{margin-top:14px;padding:14px 16px 14px}
+.s7 .offer-tag{font-size:11px;padding:5px 8px 4px}
+.s7 .offer-h{margin-top:10px;font-size:22px;line-height:1.08}
+.s7 .offer-p{margin-top:8px;font-size:14px;line-height:1.36}
+.s7 .offer-meta{margin-top:10px;padding-top:9px;font-size:14px}
+.s7 .offer-until{margin-top:4px;font-size:14px}
+.s7 .offer-buy{margin-top:12px;padding-top:12px}
+.s7 .offer-seats{font-size:11.5px}
+.s7 .offer-price{margin-top:4px;font-size:40px}
+.s7 .btn{margin-top:12px;height:50px;font-size:16px}
+.s7 .offer-comp{margin-top:10px;font-size:14.5px;line-height:1.3}
+.s7 .ps{margin-top:12px;font-size:14px;line-height:1.36}
+.s7 .legal{padding:8px var(--pad) 14px;font-size:12px}
+.s7 .body{padding-top:14px}
+.s7 .offer{margin-top:12px;padding:12px 16px 12px}
+.s7 .offer-buy{margin-top:10px;padding-top:10px}
+.s7 .btn{height:48px}
+.s7 .ps{margin-top:10px}
+.s7 .legal{padding:6px var(--pad) 12px}
+
+/* ---------- лайтбокс (экран 2), на макете скрыт ---------- */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(5,6,8,.94);display:flex;flex-direction:column}
+.lb[hidden]{display:none}
+.lb-scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:56px 12px 24px}
+.lb-scroll img{width:100%;max-width:720px;margin:0 auto;border-radius:8px}
+.lb-close{position:absolute;top:10px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-gold);background:#0e1014;color:var(--gold);font-size:26px;line-height:1;cursor:pointer}
+.s2 .clip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.lb-close::before,.lb-close::after{content:"";position:absolute;left:11px;right:11px;top:19px;height:1.5px;background:var(--gold)}.lb-close::before{transform:rotate(45deg)}.lb-close::after{transform:rotate(-45deg)}
+/* экран 5: свободное место распределено между блоками */
+.s5 .body{padding-top:30px}
+.s5-h{font-size:30px}
+.s5-analogy{margin-top:18px;font-size:17px;line-height:1.32}
+.s5-out{margin-top:22px;font-size:15.5px}
+.s5 .results{margin-top:12px}
+.s5 .results li{padding:13px 0 13px}
+.s5 .results p{font-size:14.5px;line-height:1.36}
+
+
+/* =====================================================================
+   САЙТ: адаптация макета 390×844 под реальные экраны
+   ===================================================================== */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html,body{background:#050608}
+body{overflow-x:hidden}
+picture{display:contents}
+.screen{width:100%;max-width:none;height:auto;min-height:100vh;min-height:100svh;max-height:none;overflow:hidden}
+.s4 .s4-photo picture{display:block;width:100%;height:100%}
+
+/* экран 7: тихая строка «Остались вопросы?» между карточкой и P.S. */
+.ask{margin-top:10px;text-align:center;font-size:14px;line-height:1.35;color:var(--ink3)}
+.ask a{color:var(--ink2);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(241,199,97,.55);transition:color .18s ease}
+.ask a:hover,.ask a:focus-visible{color:var(--gold)}
+.s7 .ps{margin-top:10px}
+
+/* ссылки и кнопки: состояния */
+.btn{transition:background-color .18s ease,transform .12s ease,box-shadow .18s ease;-webkit-tap-highlight-color:transparent}
+.btn:hover{background:#f6d27a}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn:focus-visible,.legal a:focus-visible,.ask a:focus-visible,.lb-close:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.legal a{transition:color .18s ease}
+.legal a:hover{color:var(--ink)}
+.s2 .clip{transition:transform .18s ease}
+.s2 .clip:active{filter:brightness(.96)}
+@media (prefers-reduced-motion:reduce){.btn,.s2 .clip,.ask a,.legal a{transition:none}}
+
+/* лайтбокс */
+.lb-scroll picture{display:block}
+.lb{overscroll-behavior:contain}
+
+/* ---------- планшет и компьютер: центрированная колонка ---------- */
+@media (min-width:600px){
+  body{background:
+    radial-gradient(ellipse 900px 700px at 50% -10%,rgba(241,199,97,.07),transparent 70%),
+    radial-gradient(ellipse 700px 900px at 50% 110%,rgba(241,199,97,.04),transparent 70%),
+    #050608}
+  .screen{width:480px;margin:0 auto;border-left:1px solid rgba(243,241,234,.07);border-right:1px solid rgba(243,241,234,.07);box-shadow:0 0 80px rgba(0,0,0,.55)}
+  :root{--pad:30px}
+  .top .b,.top .r{font-size:12px}
+  .s1-h{font-size:54px}
+  .s1-sub{font-size:18px}
+  .epi{font-size:29px}
+  .s1-punch .punch{font-size:29px}
+  .s2-h{font-size:26px}
+  .s2-after,.s2-yellow{font-size:18px}
+  .s2 .strikes h3{font-size:15.5px}
+  .s2 .strikes p{font-size:15px}
+  .s2.vb .dossier{grid-template-columns:132px 1fr 1fr}
+  .s3-intro{font-size:20px}
+  .s3-q{font-size:37px}
+  .s3-punch .punch{font-size:31px}
+  .s4-h{font-size:40px}
+  .s4 .s4-hero{grid-template-columns:160px 1fr;gap:22px}
+  .s4 .s4-photo{height:204px}
+  .s4 .s4-name{font-size:28px}
+  .s4 .s4-role{font-size:16px}
+  .s4 .facts dt{font-size:14.5px}
+  .s4 .facts dd{font-size:15.5px}
+  .s4 .s4-punch{font-size:20px}
+  .s5-h{font-size:36px}
+  .s5-analogy{font-size:19px}
+  .s5-out{font-size:17px}
+  .s5 .results p{font-size:16px}
+  .s6 .epi{font-size:26px}
+  .s6-h{font-size:35px}
+  .s6 .lead{font-size:16.5px}
+  .s6-punch .punch{font-size:23px}
+  .s7-h{font-size:33px}
+  .s7-sub{font-size:16px}
+  .s7 .offer-h{font-size:26px}
+  .s7 .offer-p,.s7 .offer-meta,.s7 .offer-until{font-size:15px}
+  .s7 .offer-price{font-size:48px}
+  .s7 .ps{font-size:15px}
+}
+
+/* ---------- страницы документов ---------- */
+.doc{min-height:100vh;min-height:100svh}
+.doc .body{padding-top:40px;padding-bottom:40px}
+.doc-back{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--ink3);text-decoration:none;margin-bottom:28px}
+.doc-back:hover{color:var(--gold)}
+.doc h1{font-size:32px;line-height:1.04;letter-spacing:-.028em;font-weight:800}
+.doc-note{margin-top:28px;background:var(--bg2);border:1px solid rgba(241,199,97,.28);border-radius:4px;padding:22px 20px;position:relative;font-size:17px;line-height:1.45;color:var(--ink)}
+.doc-note::before,.doc-note::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--gold)}
+.doc-note::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.doc-note::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.doc-exec{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--ink3)}
+.doc-exec b{display:block;font-size:12px;letter-spacing:.16em;color:var(--gold);margin-bottom:8px}
+.doc .legal{margin-top:auto}
+
+/* Нижний отступ .body (34px под стрелку) в макете обрезался фиксированной высотой 844.
+   На экранах без margin-top:auto он не влияет на расположение текста, поэтому убираем его,
+   чтобы секция не становилась выше экрана. */
+.s2 .body,.s5 .body{padding-bottom:0}
+
+/* Экран не ниже одного экрана телефона; если содержимое чуть выше из-за пустого нижнего отступа,
+   на достаточно высоких экранах держим ровно высоту окна, как в макете. */
+@media (min-height:844px) and (min-width:375px){
+  .s4,.s5{height:100vh;height:100svh;overflow:hidden}
+}
+
+/* экран 7: добавлена строка «Остались вопросы?», уплотняем отступы, шрифты не трогаем */
+.s7 .top{padding-top:14px;padding-bottom:10px}
+.s7 .body{padding-top:10px;padding-bottom:4px}
+.s7-sub{margin-top:8px}
+.s7 .offer{margin-top:10px;padding-top:10px;padding-bottom:10px}
+.s7 .offer-h{margin-top:8px}
+.s7 .offer-p{margin-top:6px}
+.s7 .offer-meta{margin-top:8px;padding-top:7px}
+.s7 .offer-buy{margin-top:8px;padding-top:8px}
+.s7 .btn{margin-top:10px}
+.s7 .offer-comp{margin-top:8px}
+.s7 .ask{margin-top:8px}
+.s7 .ps{margin-top:6px}
+.s7 .legal{padding-top:4px;padding-bottom:10px}
